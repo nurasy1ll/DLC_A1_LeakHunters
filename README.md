@@ -18,15 +18,16 @@ Binary intrusion detection on **CIC-IDS2017** (BENIGN = 0, any attack = 1) with 
 DLC_A1_LeakHunters/
 ├── data/                         # dataset (git-ignored, never committed)
 │   ├── raw/                      # the eight CIC-IDS2017 CSV files
-│   └── processed/                # cleaned splits written by notebook 02
+│   └── processed/                # Parquet cache and cleaned splits (written by the notebooks)
 ├── notebooks/
+│   ├── common.py                 # shared paths, seed, data loader, metrics, MedianImputer
 │   ├── 01_audit.ipynb            # Task 1: data audit
-│   ├── 02_cleaning_splits.ipynb  # Task 2: cleaning, leakage-free splits
+│   ├── 02_cleaning_splits.ipynb  # Task 2: cleaning, leakage-free splits, preprocessing pipeline
 │   ├── 03_baselines.ipynb        # Task 3: logistic regression, gradient boosting
-│   ├── 04_mlp.ipynb              # Task 4: PyTorch MLP
+│   ├── 04_mlp.ipynb              # Task 4: PyTorch MLP (own training loop, 3 seeds)
 │   ├── 05_evaluation.ipynb       # Task 5: test-set evaluation, error analysis
 │   └── 06_leakage.ipynb          # Task 6: naive vs clean pipeline
-├── artifacts/                    # split manifest, fitted pipeline, checkpoints
+├── artifacts/                    # split manifest, fitted pipeline, models, result tables, figures
 ├── requirements.txt
 └── README.md
 ```
@@ -39,7 +40,9 @@ The dataset is **not** stored in this repository (course rule).
 2. Verify the archive:
    - Linux / macOS: `md5sum -c MachineLearningCSV.md5`
    - Windows PowerShell: `Get-FileHash MachineLearningCSV.zip -Algorithm MD5`, then compare with the hash in `MachineLearningCSV.md5`
-3. Unzip and put the eight CSV files into `data/raw/`.
+3. Unzip and put the eight CSV files directly into `data/raw/`.
+
+No rows were removed from the archive before the notebooks: the full data set is used.
 
 ## Setup
 
@@ -52,22 +55,48 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Python 3.10 or newer. A CPU is enough; 16 GB RAM recommended (8 GB minimum).
+Python 3.10 or newer (developed with Python 3.14). A CPU is enough. 8 GB RAM minimum, 16 GB recommended.
 
 ## How to run
 
-Run the notebooks in order `01` → `06`, each with **Kernel → Restart & Run All**. Notebook `02` writes the cleaned splits to `data/processed/` and the split manifest and fitted preprocessing pipeline to `artifacts/`; notebooks `03`–`06` load them.
+Start Jupyter from the repository root and run the notebooks **in order**, each with **Run → Restart Kernel and Run All Cells**:
+
+```bash
+jupyter lab
+```
+
+`01` → `02` → `03` → `04` → `05` → `06`. Every notebook saves what the next one needs:
+
+| Notebook | Reads | Writes |
+|---|---|---|
+| 01 | `data/raw/*.csv` | `data/processed/raw_combined.parquet` (cache of the raw data), audit tables |
+| 02 | raw cache | `data/processed/{train,val,test}.parquet`, `artifacts/split_manifest.csv.gz`, `artifacts/preprocess_pipeline.joblib` |
+| 03 | splits + pipeline | `artifacts/model_logreg.joblib`, `artifacts/model_hgb.joblib` |
+| 04 | splits + pipeline | `artifacts/mlp_seed{42,43,44}.pt` |
+| 05 | all models | `artifacts/t5_test_results.json` (the **only** use of the test set) |
+| 06 | raw cache + results of 03 and 05 | `artifacts/t6_leakage.json` |
+
+Alternatively, from the command line (from the `notebooks` folder):
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace 01_audit.ipynb
+# ... then 02 to 06 in the same way
+```
 
 ## Reproducibility
 
 | Item | Value |
 |---|---|
-| Random seed | 42 (NumPy, PyTorch, scikit-learn), set in the first cell of every notebook |
-| MLP seeds (final configuration) | TBD |
-| Split manifest | `artifacts/split_manifest.csv.gz` |
-| Hardware | TBD |
-| Expected run time | TBD |
-| Package versions | `requirements.txt` (pinned with `pip freeze` before submission) |
+| Random seed | 42 for Python, NumPy, PyTorch and scikit-learn (`common.set_seed`, first cell of every notebook) |
+| MLP seeds (final configuration) | 42, 43, 44 |
+| Split | stratified by the original label, 70 / 15 / 15, seed 42 |
+| Split manifest | `artifacts/split_manifest.csv.gz` (source file, row number in that CSV, split) |
+| Package versions | `requirements.txt` (pinned) |
+| Hardware used for the reported results | TBD (fill in: CPU, cores, RAM, OS) |
+| Expected run time | about 15–20 min for all six notebooks on a laptop CPU (reference: 18 min on 2 vCPU / 8 GB RAM) |
+| Peak memory | at most about 4.5 GB per notebook (close other heavy programs on an 8 GB machine) |
+
+Measured on the reference machine (2 vCPU, 8 GB RAM, Linux): 01 ≈ 1 min (first run reads the CSVs), 02 < 1 min, 03 ≈ 5 min, 04 ≈ 8 min, 05 < 1 min, 06 ≈ 3 min.
 
 ## Use of AI tools
 
