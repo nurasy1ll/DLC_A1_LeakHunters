@@ -1,0 +1,9 @@
+# Before submission, pin exact versions with:  pip freeze > requirements.txt
+numpy
+pandas
+pyarrow
+scikit-learn
+torch
+matplotlib
+jupyter
+joblib
