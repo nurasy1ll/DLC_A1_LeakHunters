@@ -1,0 +1,17 @@
+# --- Dataset: never commit it (assignment rule) ---
+data/
+*.zip
+*.csv
+
+# --- Python / Jupyter ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
