@@ -1,0 +1,41 @@
+{
+  "dropped_columns": [
+    "Subflow Fwd Packets",
+    "Subflow Bwd Packets",
+    "Avg Fwd Segment Size",
+    "Avg Bwd Segment Size",
+    "SYN Flag Count",
+    "Bwd URG Flags",
+    "Fwd Avg Bytes/Bulk",
+    "Fwd Avg Packets/Bulk",
+    "Fwd Avg Bulk Rate",
+    "Bwd Avg Bytes/Bulk",
+    "Bwd Avg Packets/Bulk",
+    "Bwd Avg Bulk Rate",
+    "CWE Flag Count",
+    "Fwd Header Length.1",
+    "Destination Port"
+  ],
+  "row_counts": {
+    "raw rows": 2830743,
+    "after dropping empty rows": 2830743,
+    "after exact deduplication": 2199782,
+    "after dropping conflicts": 2199160
+  },
+  "split_sizes": {
+    "train": 1539412,
+    "val": 329874,
+    "test": 329874
+  },
+  "constant_in_train": [
+    "Bwd PSH Flags"
+  ],
+  "n_input_features": 66,
+  "n_model_features": 65,
+  "overlap": {
+    "train \u2229 val": 0,
+    "train \u2229 test": 0,
+    "val \u2229 test": 0
+  },
+  "seed": 42
+}
