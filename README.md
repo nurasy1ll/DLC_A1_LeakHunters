@@ -8,7 +8,7 @@ Binary intrusion detection on **CIC-IDS2017** (BENIGN = 0, any attack = 1) with 
 
 | Member | GitHub | Main tasks |
 |---|---|---|
-| Nurassyl Alibekuly | Krasachick | TBD |
+| Nurassyl Alibekuly | nurasy1ll | TBD |
 | Dinmukhamed Bauyrzhanov | TBD | TBD |
 | TBD | TBD | TBD |
 
@@ -47,7 +47,7 @@ No rows were removed from the archive before the notebooks: the full data set is
 ## Setup
 
 ```bash
-git clone https://github.com/Krasachick/DLC_A1_LeakHunters.git
+git clone https://github.com/nurasy1ll/DLC_A1_LeakHunters.git
 cd DLC_A1_LeakHunters
 python -m venv .venv
 # Windows:      .venv\Scripts\activate
