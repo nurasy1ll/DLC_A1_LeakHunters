@@ -10,7 +10,7 @@ Binary intrusion detection on **CIC-IDS2017** (BENIGN = 0, any attack = 1) with 
 |---|---|---|
 | Nurassyl Alibekuly | nurasy1ll | TBD |
 | Dinmukhamed Bauyrzhanov | TBD | TBD |
-| TBD | TBD | TBD |
+| Turzhan Darkhan | turzhandarhan-hash | TBD |
 
 ## Repository structure
 
