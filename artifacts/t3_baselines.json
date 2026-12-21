@@ -1,0 +1,26 @@
+{
+  "Logistic regression": {
+    "params": {
+      "alpha": 0.1
+    },
+    "train_time_s": 48.19726559999981,
+    "val_pr_auc": 0.9778282223923969,
+    "trained_on_rows": 1539412
+  },
+  "Gradient boosting": {
+    "params": {
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 63,
+      "class_weight": null
+    },
+    "train_time_s": 31.868937399998686,
+    "val_pr_auc": 0.9999477362867554,
+    "trained_on_rows": 1539412
+  },
+  "tuning_rows": 300000,
+  "hgb_fixed": {
+    "max_iter": 200,
+    "early_stopping": false,
+    "random_state": 42
+  }
+}
