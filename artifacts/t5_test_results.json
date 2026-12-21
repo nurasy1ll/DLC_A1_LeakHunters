@@ -1,0 +1,189 @@
+{
+  "thresholds": {
+    "Logistic regression": 0.7812207937240601,
+    "Gradient boosting": 0.44005066766852885,
+    "MLP": 0.7017150521278381
+  },
+  "test_metrics": {
+    "Logistic regression": {
+      "PR-AUC": 0.9764476303729319,
+      "F1": 0.934596800490104,
+      "Precision": 0.9313849062549235,
+      "Recall": 0.9378309239098103,
+      "FPR": 0.012467480416680086,
+      "ROC-AUC": 0.9957286612960572,
+      "Accuracy": 0.9799347629701037,
+      "train time (s)": 48.19726559999981,
+      "inference (ms / 10k flows)": 0.5596999981207773
+    },
+    "Gradient boosting": {
+      "PR-AUC": 0.9999317656530669,
+      "F1": 0.9972113886490618,
+      "Precision": 0.9980731029002781,
+      "Recall": 0.9963511610843397,
+      "FPR": 0.0003471141218191643,
+      "ROC-AUC": 0.9999865346017964,
+      "Accuracy": 0.9991481596003322,
+      "train time (s)": 31.868937399998686,
+      "inference (ms / 10k flows)": 20.213299998431467
+    },
+    "MLP": {
+      "PR-AUC": 0.9997256233263521,
+      "F1": 0.9941157208490031,
+      "Precision": 0.994875868917577,
+      "Recall": 0.9933567334959447,
+      "FPR": 0.0009232519941169524,
+      "ROC-AUC": 0.9999452537003644,
+      "Accuracy": 0.9982023439252563,
+      "train time (s)": 261.2692414999983,
+      "inference (ms / 10k flows)": 2.928700003394624
+    }
+  },
+  "test_metrics_full": {
+    "Logistic regression": {
+      "PR-AUC": 0.9764476303729319,
+      "ROC-AUC": 0.9957286612960572,
+      "F1": 0.934596800490104,
+      "Precision": 0.9313849062549235,
+      "Recall": 0.9378309239098103,
+      "FPR": 0.012467480416680086,
+      "Accuracy": 0.9799347629701037,
+      "TP": 47292,
+      "FP": 3484,
+      "FN": 3135,
+      "TN": 275963,
+      "threshold": 0.7812207937240601
+    },
+    "Gradient boosting": {
+      "PR-AUC": 0.9999317656530669,
+      "ROC-AUC": 0.9999865346017964,
+      "F1": 0.9972113886490618,
+      "Precision": 0.9980731029002781,
+      "Recall": 0.9963511610843397,
+      "FPR": 0.0003471141218191643,
+      "Accuracy": 0.9991481596003322,
+      "TP": 50243,
+      "FP": 97,
+      "FN": 184,
+      "TN": 279350,
+      "threshold": 0.44005066766852885
+    },
+    "MLP": {
+      "PR-AUC": 0.9997256233263521,
+      "ROC-AUC": 0.9999452537003644,
+      "F1": 0.9941157208490031,
+      "Precision": 0.994875868917577,
+      "Recall": 0.9933567334959447,
+      "FPR": 0.0009232519941169524,
+      "Accuracy": 0.9982023439252563,
+      "TP": 50092,
+      "FP": 258,
+      "FN": 335,
+      "TN": 279189,
+      "threshold": 0.7017150521278381
+    }
+  },
+  "mlp_seeds_test_pr_auc": {
+    "42": 0.999675467934237,
+    "43": 0.9996709951879268,
+    "44": 0.9997256233263521
+  },
+  "best_model": "Gradient boosting",
+  "false_alarms_per_day": {
+    "Logistic regression": 12467,
+    "Gradient boosting": 347,
+    "MLP": 923
+  },
+  "per_label": {
+    "BENIGN": {
+      "test examples": 279447,
+      "Logistic regression": "275,963 / 279,447 correct",
+      "Gradient boosting": "279,350 / 279,447 correct",
+      "MLP": "279,189 / 279,447 correct"
+    },
+    "DoS Hulk": {
+      "test examples": 25903,
+      "Logistic regression": "25048 / 25903 (0.9670)",
+      "Gradient boosting": "25838 / 25903 (0.9975)",
+      "MLP": "25753 / 25903 (0.9942)"
+    },
+    "DDoS": {
+      "test examples": 19202,
+      "Logistic regression": "19146 / 19202 (0.9971)",
+      "Gradient boosting": "19200 / 19202 (0.9999)",
+      "MLP": "19196 / 19202 (0.9997)"
+    },
+    "DoS GoldenEye": {
+      "test examples": 1542,
+      "Logistic regression": "1136 / 1542 (0.7367)",
+      "Gradient boosting": "1541 / 1542 (0.9994)",
+      "MLP": "1542 / 1542 (1.0000)"
+    },
+    "FTP-Patator": {
+      "test examples": 890,
+      "Logistic regression": "454 / 890 (0.5101)",
+      "Gradient boosting": "885 / 890 (0.9944)",
+      "MLP": "885 / 890 (0.9944)"
+    },
+    "DoS slowloris": {
+      "test examples": 806,
+      "Logistic regression": "688 / 806 (0.8536)",
+      "Gradient boosting": "800 / 806 (0.9926)",
+      "MLP": "800 / 806 (0.9926)"
+    },
+    "DoS Slowhttptest": {
+      "test examples": 784,
+      "Logistic regression": "670 / 784 (0.8546)",
+      "Gradient boosting": "781 / 784 (0.9962)",
+      "MLP": "779 / 784 (0.9936)"
+    },
+    "SSH-Patator": {
+      "test examples": 483,
+      "Logistic regression": "22 / 483 (0.0455)",
+      "Gradient boosting": "483 / 483 (1.0000)",
+      "MLP": "445 / 483 (0.9213)"
+    },
+    "PortScan": {
+      "test examples": 278,
+      "Logistic regression": "128 / 278 (0.4604)",
+      "Gradient boosting": "276 / 278 (0.9928)",
+      "MLP": "276 / 278 (0.9928)"
+    },
+    "Web Attack - Brute Force": {
+      "test examples": 220,
+      "Logistic regression": "0 / 220 (0.0000)",
+      "Gradient boosting": "217 / 220 (0.9864)",
+      "MLP": "197 / 220 (0.8955)"
+    },
+    "Bot": {
+      "test examples": 210,
+      "Logistic regression": "0 / 210 (0.0000)",
+      "Gradient boosting": "123 / 210 (0.5857)",
+      "MLP": "123 / 210 (0.5857)"
+    },
+    "Web Attack - XSS": {
+      "test examples": 98,
+      "Logistic regression": "0 / 98 (0.0000)",
+      "Gradient boosting": "91 / 98 (0.9286)",
+      "MLP": "91 / 98 (0.9286)"
+    },
+    "Infiltration": {
+      "test examples": 6,
+      "Logistic regression": "0 / 6",
+      "Gradient boosting": "4 / 6",
+      "MLP": "1 / 6"
+    },
+    "Web Attack - Sql Injection": {
+      "test examples": 3,
+      "Logistic regression": "0 / 3",
+      "Gradient boosting": "2 / 3",
+      "MLP": "2 / 3"
+    },
+    "Heartbleed": {
+      "test examples": 2,
+      "Logistic regression": "0 / 2",
+      "Gradient boosting": "2 / 2",
+      "MLP": "2 / 2"
+    }
+  }
+}
