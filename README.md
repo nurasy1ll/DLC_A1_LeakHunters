@@ -9,7 +9,7 @@ Binary intrusion detection on **CIC-IDS2017** (BENIGN = 0, any attack = 1) with 
 | Member | GitHub | Main tasks |
 |---|---|---|
 | Nurassyl Alibekuly | Krasachick | TBD |
-| TBD | TBD | TBD |
+| Dinmukhamed Bauyrzhanov | TBD | TBD |
 | TBD | TBD | TBD |
 
 ## Repository structure
