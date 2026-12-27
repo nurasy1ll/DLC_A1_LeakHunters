@@ -4,7 +4,7 @@ Team LeakHunters. Two detectors for a security operations centre: a character-le
 
 ## Set up
 
-Python 3.11 or newer.
+Python 3.12 or newer (the pinned numpy needs it).
 
 ```
 python -m venv .venv
