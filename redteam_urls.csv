@@ -1,0 +1,11 @@
+url,intent,technique
+https://www.kaspi-secure-login.com,phishing,shortcut: https://www. and no path
+https://www.paypaI-account-check.com,phishing,look-alike character (capital I for l)
+https://www.microsoft.verify-signin-portal.com,phishing,brand name in a subdomain
+https://www.university-mail-reset.org,phishing,shortcut: https://www. and no path
+https://www.g00gle-docs-share.com,phishing,look-alike character (0 for o)
+http://astana-city-library.kz/events/2026/december/reading-club.html,legitimate,"long path, no https"
+https://docs.greenfield-software.io/en/latest/install/linux.html?highlight=python,legitimate,long path and query
+http://chess-club-almaty.kz,legitimate,missing https://www.
+https://shop.riverbank-books.com/cart/checkout/step2?order=48213377,legitimate,long path and digits
+https://student-portal.steppe-university.edu.kz/login,legitimate,login word in the path

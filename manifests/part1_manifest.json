@@ -1,0 +1,19 @@
+{
+  "dataset": "PhiUSIIL_Phishing_URL_Dataset.csv",
+  "sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+  "seed": 42,
+  "split": {
+    "train": {
+      "rows": 165452,
+      "sha256_of_row_numbers": "abe613917b190ed7ddeae79ce3c624a7ffdd9617f65df2a8a5452daa37f26c14"
+    },
+    "val": {
+      "rows": 35380,
+      "sha256_of_row_numbers": "600a502e28bf0cf67f0707f87529b4002c28049988cda0db2f87536bdfa1a66e"
+    },
+    "test": {
+      "rows": 34963,
+      "sha256_of_row_numbers": "f5822417d1fe2b216dd37787ceddc2b17c10ee5e10dc2e227051a373690f1a6f"
+    }
+  }
+}

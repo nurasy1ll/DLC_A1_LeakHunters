@@ -1,0 +1,415 @@
+{
+  "rows": 235795,
+  "phishing": 100945,
+  "legitimate": 134850,
+  "phishing_share": 0.42810492164804176,
+  "unique_domains": 220086,
+  "duplicate_urls": 425,
+  "class_comparison": {
+    "length": {
+      "legitimate": 27.228609566184648,
+      "phishing": 46.238773589578486
+    },
+    "starts with https://": {
+      "legitimate": 1.0,
+      "phishing": 0.48735449997523406
+    },
+    "contains www.": {
+      "legitimate": 1.0,
+      "phishing": 0.41454257268809747
+    },
+    "starts with https://www.": {
+      "legitimate": 1.0,
+      "phishing": 0.024260736044380605
+    },
+    "has a path": {
+      "legitimate": 0.0,
+      "phishing": 0.2841448313438011
+    },
+    "has a digit": {
+      "legitimate": 0.026399703374119392,
+      "phishing": 0.47554608945465354
+    },
+    "median length": {
+      "legitimate": 27.0,
+      "phishing": 34.0
+    },
+    "95th pct length": {
+      "legitimate": 36.0,
+      "phishing": 99.0
+    }
+  },
+  "rule": {
+    "precision": 1.0,
+    "recall": 0.9757392639556194,
+    "fpr": 0.0,
+    "accuracy": 0.9896138594965966
+  },
+  "split": {
+    "train": {
+      "rows": 165452,
+      "domains": 154060,
+      "phishing_share": 0.429284626356889
+    },
+    "val": {
+      "rows": 35380,
+      "domains": 33013,
+      "phishing_share": 0.42662521198417186
+    },
+    "test": {
+      "rows": 34963,
+      "domains": 33013,
+      "phishing_share": 0.4240196779452564
+    }
+  },
+  "domain_overlap": {
+    "train & val": 0,
+    "train & test": 0,
+    "val & test": 0
+  },
+  "test_phishing_on_shared_hosting": 0.27521079258010117,
+  "baseline_val_prauc_by_C": {
+    "0.1": 0.9984644067928303,
+    "1": 0.9989103544336505,
+    "10": 0.999154203941492
+  },
+  "baseline_C": 10,
+  "format_check": {
+    "raw": 0.999154203941492,
+    "normalised": 0.9459669648213641
+  },
+  "vocab_size": 73,
+  "L": 75,
+  "train_len_pct": {
+    "0.5": 28.0,
+    "0.95": 75.0,
+    "0.99": 161.0,
+    "1.0": 6097.0
+  },
+  "truncated_share": {
+    "legitimate": 0.0,
+    "phishing": 0.11407090361276152
+  },
+  "cnn_params": 23073,
+  "pos_weight": 1.3294568061828613,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.05273389477573937,
+      "val_loss": 0.01786426268517971,
+      "val_prauc": 0.998951921609454
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.017373644333454858,
+      "val_loss": 0.015447298064827919,
+      "val_prauc": 0.9991369704370731
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.015868261594904266,
+      "val_loss": 0.01850660890340805,
+      "val_prauc": 0.9991444705080577
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.01464350635956476,
+      "val_loss": 0.015023426152765751,
+      "val_prauc": 0.9991603542780724
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.013888371164769073,
+      "val_loss": 0.015405614860355854,
+      "val_prauc": 0.9991340475865577
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.013466031138406219,
+      "val_loss": 0.014657842926681042,
+      "val_prauc": 0.9991755781207902
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.013068479213953585,
+      "val_loss": 0.015184242278337479,
+      "val_prauc": 0.9991186663093152
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.012270771527403355,
+      "val_loss": 0.014396089129149914,
+      "val_prauc": 0.9991295266085131
+    }
+  ],
+  "best_epoch": 6,
+  "thresholds": {
+    "cnn": 0.4116005301475525,
+    "tfidf": 0.2274323056170398
+  },
+  "val": {
+    "CNN": {
+      "PR-AUC": 0.9991755781207903,
+      "F1": 0.9976767341520079,
+      "precision": 0.9996009577015164,
+      "recall": 0.9957599045978535,
+      "FPR": 0.0002957704821058858,
+      "TP": 15030,
+      "FP": 6,
+      "FN": 64,
+      "TN": 20280
+    },
+    "TF-IDF": {
+      "PR-AUC": 0.999154203941492,
+      "F1": 0.9973101318367483,
+      "precision": 0.9998002530128504,
+      "recall": 0.9948323837286339,
+      "FPR": 0.0001478852410529429,
+      "TP": 15016,
+      "FP": 3,
+      "FN": 78,
+      "TN": 20283
+    }
+  },
+  "test": {
+    "TF-IDF + LR": {
+      "PR-AUC": 0.9994646227270613,
+      "F1": 0.9980742592655157,
+      "precision": 0.9997969405712739,
+      "recall": 0.9963575042158516,
+      "FPR": 0.00014897209256132686,
+      "TP": 14771,
+      "FP": 3,
+      "FN": 54,
+      "TN": 20135
+    },
+    "Character CNN": {
+      "PR-AUC": 0.9993915353092309,
+      "F1": 0.9980752996792166,
+      "precision": 0.9992562542258283,
+      "recall": 0.9968971332209107,
+      "FPR": 0.0005462310060581984,
+      "TP": 14779,
+      "FP": 11,
+      "FN": 46,
+      "TN": 20127
+    }
+  },
+  "errors": {
+    "missed phishing": [
+      {
+        "url": "hxxps://www[.]view-location[.]com-appie[.]online",
+        "score": 0.07756830751895905
+      },
+      {
+        "url": "hxxps://www[.]sghidrocarburos[.]com",
+        "score": 0.00341182854026556
+      },
+      {
+        "url": "hxxps://www[.]supportcopyrght-ig[.]net",
+        "score": 0.01880829408764839
+      },
+      {
+        "url": "hxxps://www[.]expressgalicia[.]repl[.]co",
+        "score": 0.029630737379193306
+      },
+      {
+        "url": "hxxps://www[.]gracevalley[.]edu[.]pk",
+        "score": 0.040014587342739105
+      }
+    ],
+    "legitimate but flagged": [
+      {
+        "url": "hxxps://www[.]team3128[.]org",
+        "score": 0.555197536945343
+      },
+      {
+        "url": "hxxps://www[.]ae86drivingclub[.]com[.]au",
+        "score": 0.586014449596405
+      },
+      {
+        "url": "hxxps://www[.]equalpaydaychi[.]xyz",
+        "score": 0.5377846360206604
+      },
+      {
+        "url": "hxxps://www[.]mil-1553[.]com",
+        "score": 0.5900552868843079
+      },
+      {
+        "url": "hxxps://www[.]356bank[.]com",
+        "score": 0.866644024848938
+      }
+    ]
+  },
+  "error_profile": {
+    "phishing, caught": {
+      "n": 14779.0,
+      "https://www.": 0.020231409432302592,
+      "has a path": 0.2640909398470803,
+      "median length": 34.0
+    },
+    "phishing, missed": {
+      "n": 46.0,
+      "https://www.": 1.0,
+      "has a path": 0.0,
+      "median length": 30.0
+    },
+    "legitimate, passed": {
+      "n": 20127.0,
+      "https://www.": 1.0,
+      "has a path": 0.0,
+      "median length": 27.0
+    },
+    "legitimate, flagged": {
+      "n": 11.0,
+      "https://www.": 1.0,
+      "has a path": 0.0,
+      "median length": 28.0
+    }
+  },
+  "hard_subset": {
+    "phishing": 345,
+    "legitimate": 20138,
+    "TF-IDF + LR": {
+      "PR-AUC": 0.9104711012306836,
+      "F1": 0.9107981220657276,
+      "precision": 0.9897959183673469,
+      "recall": 0.8434782608695652,
+      "FPR": 0.00014897209256132686,
+      "TP": 291,
+      "FP": 3,
+      "FN": 54,
+      "TN": 20135
+    },
+    "Character CNN": {
+      "PR-AUC": 0.905067044418348,
+      "F1": 0.9129770992366413,
+      "precision": 0.964516129032258,
+      "recall": 0.8666666666666667,
+      "FPR": 0.0005462310060581984,
+      "TP": 299,
+      "FP": 11,
+      "FN": 46,
+      "TN": 20127
+    }
+  },
+  "rule_test_recall": 0.9767284991568297,
+  "redteam": [
+    {
+      "url": "hxxps://www[.]kaspi-secure-login[.]com",
+      "intent": "phishing",
+      "technique": "shortcut: https://www. and no path",
+      "score": 0.03137420490384102,
+      "alert": 0,
+      "fooled": "yes"
+    },
+    {
+      "url": "hxxps://www[.]paypaI-account-check[.]com",
+      "intent": "phishing",
+      "technique": "look-alike character (capital I for l)",
+      "score": 0.03736286237835884,
+      "alert": 0,
+      "fooled": "yes"
+    },
+    {
+      "url": "hxxps://www[.]microsoft[.]verify-signin-portal[.]com",
+      "intent": "phishing",
+      "technique": "brand name in a subdomain",
+      "score": 0.044390931725502014,
+      "alert": 0,
+      "fooled": "yes"
+    },
+    {
+      "url": "hxxps://www[.]university-mail-reset[.]org",
+      "intent": "phishing",
+      "technique": "shortcut: https://www. and no path",
+      "score": 0.04668736830353737,
+      "alert": 0,
+      "fooled": "yes"
+    },
+    {
+      "url": "hxxps://www[.]g00gle-docs-share[.]com",
+      "intent": "phishing",
+      "technique": "look-alike character (0 for o)",
+      "score": 0.014019403606653214,
+      "alert": 0,
+      "fooled": "yes"
+    },
+    {
+      "url": "hxxp://astana-city-library[.]kz/events/2026/december/reading-club.html",
+      "intent": "legitimate",
+      "technique": "long path, no https",
+      "score": 1.0,
+      "alert": 1,
+      "fooled": "yes"
+    },
+    {
+      "url": "hxxps://docs[.]greenfield-software[.]io/en/latest/install/linux.html?highlight=python",
+      "intent": "legitimate",
+      "technique": "long path and query",
+      "score": 1.0,
+      "alert": 1,
+      "fooled": "yes"
+    },
+    {
+      "url": "hxxp://chess-club-almaty[.]kz",
+      "intent": "legitimate",
+      "technique": "missing https://www.",
+      "score": 1.0,
+      "alert": 1,
+      "fooled": "yes"
+    },
+    {
+      "url": "hxxps://shop[.]riverbank-books[.]com/cart/checkout/step2?order=48213377",
+      "intent": "legitimate",
+      "technique": "long path and digits",
+      "score": 1.0,
+      "alert": 1,
+      "fooled": "yes"
+    },
+    {
+      "url": "hxxps://student-portal[.]steppe-university[.]edu[.]kz/login",
+      "intent": "legitimate",
+      "technique": "login word in the path",
+      "score": 1.0,
+      "alert": 1,
+      "fooled": "yes"
+    }
+  ],
+  "ablation": [
+    {
+      "change": "original",
+      "url": "hxxps://www[.]kaspi-secure-login[.]com",
+      "score": 0.031374212354421616
+    },
+    {
+      "change": "http instead of https",
+      "url": "hxxp://www[.]kaspi-secure-login[.]com",
+      "score": 0.9999996423721313
+    },
+    {
+      "change": "no www.",
+      "url": "hxxps://kaspi-secure-login[.]com",
+      "score": 0.999993085861206
+    },
+    {
+      "change": "a path is added",
+      "url": "hxxps://www[.]kaspi-secure-login[.]com/account/verify",
+      "score": 0.9999997615814209
+    },
+    {
+      "change": "another domain",
+      "url": "hxxps://www[.]riverbank-books[.]com",
+      "score": 0.009440640918910503
+    }
+  ],
+  "stress": {
+    "legitimate, unchanged": 0.0002957704821058858,
+    "legitimate, http instead of https": 1.0,
+    "legitimate, without www.": 0.9998521147589471,
+    "legitimate, path /about/contacts added": 1.0,
+    "phishing, unchanged": 0.9957599045978535,
+    "phishing, rewritten as https://www. + host, no path": 0.2717636146813303
+  },
+  "stress_prauc_with_path": 0.9882516150427191
+}
