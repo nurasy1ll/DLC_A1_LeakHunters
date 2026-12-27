@@ -1,0 +1,23 @@
+{
+  "files": {
+    "Event_traces.csv": "68cd80eac007b28f5ca10d8acceb104d61067e74e1c4eef2c6c6015b2d769d3c",
+    "anomaly_label.csv": "1c711ed6c8848fc3243fb4d092f172f31d128c8a6ec7f26ebba72ab931885ed8",
+    "HDFS.log_templates.csv": "92e5200c9ddd9c38730d1a983c957e2a36b34cf8bd9434a6eba46932b1c3b1d4"
+  },
+  "seed": 42,
+  "sample": 150000,
+  "split": {
+    "train": {
+      "blocks": 105000,
+      "sha256_of_block_ids": "d3e8dbb0ebf878270b4da086e2e88b0113e8b47f39ac2066dd04635df6a621da"
+    },
+    "val": {
+      "blocks": 22500,
+      "sha256_of_block_ids": "c54398ee6b31355f834eb3581544e381e3fe7a2b1c63d7418042a66bf234a995"
+    },
+    "test": {
+      "blocks": 22500,
+      "sha256_of_block_ids": "96338e383fa67d9c16214b88eb3cb4e3d146fca4b348ad62f0f0290199926ff1"
+    }
+  }
+}
