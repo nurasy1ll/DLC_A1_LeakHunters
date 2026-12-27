@@ -1,0 +1,37 @@
+{
+  "blocks20": {
+    "alerts": 0,
+    "anomalies": 0,
+    "correct": 20
+  },
+  "forecast": {
+    "new URLs, same mix as the dataset": {
+      "malicious_share": 0.4240196779452564,
+      "true_alerts": 4227.0400137288,
+      "false_alerts": 3.146183107856877,
+      "alerts": 4230.186196836657,
+      "precision": 0.9992562542258283
+    },
+    "emails, 1% phishing, links look like the dataset": {
+      "malicious_share": 0.01,
+      "true_alerts": 99.68971332209107,
+      "false_alerts": 5.407686959976164,
+      "alerts": 105.09740028206723,
+      "precision": 0.9485459493245061
+    },
+    "emails, 1% phishing, every legitimate link has a path": {
+      "malicious_share": 0.01,
+      "true_alerts": 99.68971332209107,
+      "false_alerts": 9900.0,
+      "alerts": 9999.689713322092,
+      "precision": 0.009969280665706997
+    },
+    "new log blocks, same mix as the dataset": {
+      "malicious_share": 0.02928888888888889,
+      "true_alerts": 284.44444444444446,
+      "false_alerts": 1.3333333333333335,
+      "alerts": 285.77777777777777,
+      "precision": 0.995334370139969
+    }
+  }
+}
